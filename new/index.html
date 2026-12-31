@@ -47,7 +47,6 @@ form input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:9
 <main>
 <header class="hr"><img src="couple.webp" width="1024" height="1536" alt="كريم وشهد وسط الورد، ومعاهم بوكيه ورد أحمر"><span id="sps"></span><div class="tx"><p data-en="The wedding of">حفل زفاف</p><h1 data-en="Kareem & Shahd">كريم و شهد</h1><p data-en="25 March 2027">٢٥ مارس ٢٠٢٧</p></div></header>
 <section><p class="g" lang="ar" dir="rtl" style="font-size:25px;line-height:2.3;color:var(--o)">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><p style="font-size:19px" data-en="Ar-Rum 30:21">سورة الروم، الآية ٢١</p><p style="margin-top:12px;font-size:25px" data-en="With joy, we invite you to share the happiest day of our lives">بكل الحب والسرور ندعوكم لمشاركتنا أجمل يوم في حياتنا</p></section>
-<section id="sg" style="padding-top:0"><div id="song"></div></section>
 <section><div class="dv"><i></i></div><h2 data-en="The date">التاريخ</h2><p id="sh" data-en="Scratch to reveal the date">امسح بإيدك عشان يظهر التاريخ</p>
 <div class="sc"><section style="padding:0"><div><b data-en="25">٢٥</b><canvas></canvas></div></section><section style="padding:0"><div><b data-en="March">مارس</b><canvas></canvas></div></section><section style="padding:0"><div><b data-en="2027">٢٠٢٧</b><canvas></canvas></div></section></div>
 <button class="ln" id="sw" data-en="Show it all">أظهره كله</button><p id="dy" hidden style="font-weight:700;font-size:26px" data-en="Thursday, 6:00 PM">الخميس، الساعة ٦ مساءً</p></section>
@@ -66,7 +65,7 @@ form input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:9
 <div id="gs"><b data-en="Number of guests">عدد الأفراد</b><div class="st"><button type="button" id="mi" aria-label="-">−</button><output id="no">١</output><button type="button" id="pl" aria-label="+">+</button></div></div>
 <label><b data-en="A message for the couple">تهنئة للعروسين</b><textarea id="wish" maxlength="500"></textarea></label>
 <button class="b" data-en="Confirm on WhatsApp">أكد على واتساب</button><p id="ms" role="status"></p><a class="b u" id="wa" hidden target="_blank" rel="noopener" href="https://wa.me/201064404310" data-en="WhatsApp did not open? Tap here">واتساب ما فتحش؟ دوس هنا</a></form></section>
-<section class="th"><img src="corner.webp" alt=""><img src="corner.webp" alt=""><h2 data-en="Thank you">شكرًا لمشاركتكم فرحتنا</h2><p class="g" style="font-size:22px;line-height:2;text-wrap:balance" data-en="Your presence and your prayers are the loveliest gift, and sharing this day with you makes our joy complete.">وجودكم معانا ودعواتكم الحلوة أغلى هدية، وفرحتنا ما تكملش غير بيكم.</p><p class="g" style="font-size:25px;margin-top:14px;color:var(--o)" data-en="With love,">في انتظاركم بكل حب</p><p class="g" style="font-size:34px;color:var(--o)" data-en="Kareem & Shahd">كريم و شهد</p></section><div style="height:90px"></div>
+<section class="th"><img src="corner.webp" alt=""><img src="corner.webp" alt=""><h2 data-en="Thank you">شكرًا لمشاركتكم فرحتنا</h2><p class="g" style="font-size:22px;line-height:2;text-wrap:balance" data-en="Your presence and your prayers are the loveliest gift, and sharing this day with you makes our joy complete.">وجودكم معانا ودعواتكم الحلوة أغلى هدية، وفرحتنا ما تكملش غير بيكم.</p><p class="g" style="font-size:25px;margin-top:14px;color:var(--o)" data-en="With love,">في انتظاركم بكل حب</p><p class="g" style="font-size:34px;color:var(--o)" data-en="Kareem & Shahd">كريم و شهد</p></section><section id="sg" style="padding:34px 14px 0"><div id="song"></div></section><div style="height:90px"></div>
 </main>
 <script>
 {
@@ -76,13 +75,13 @@ const tick=()=>{const s=Math.floor((E-Date.now())/1000);if(s<=0){$('ct').textCon
 const gst=()=>{$('no').textContent=N(g);$('mi').disabled=g<2;$('pl').disabled=g>9;$('gs').hidden=F.attend.value!='y'};
 $('lg').onclick=e=>{const l=e.target.dataset.g;if(!l)return;en=l=='en';D.lang=l;D.dir=en?'ltr':'rtl';els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.ar);A('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==l));$('ms').textContent='';tick();gst()};
 tick();setInterval(tick,1000);$('mi').onclick=()=>{g--;gst()};$('pl').onclick=()=>{g++;gst()};F.addEventListener('change',gst);gst();
-const SONG='NpvOBEoQZjU',START=0;let yt=null,rd=false,want=false;
+const SONG='NpvOBEoQZjU',START=65;let yt=null,rd=false,want=false;
 const play=on=>{want=on;if(rd)on?yt.playVideo():yt.pauseVideo()};
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('song',{videoId:SONG,width:'100%',height:'220',playerVars:{playsinline:1,rel:0,start:START,loop:1,playlist:SONG,origin:location.origin},events:{onReady:()=>{rd=true;if(want)yt.playVideo()},onStateChange:e=>$('mu').setAttribute('aria-pressed',e.data==1||e.data==3),onError:e=>{$('sg').dataset.err=e.data;$('sg').hidden=true}}})};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('song',{videoId:SONG,width:'100%',height:'220',playerVars:{playsinline:1,rel:0,start:START,origin:location.origin},events:{onReady:()=>{rd=true;if(want)yt.playVideo()},onStateChange:e=>{if(e.data==0){yt.seekTo(START,true);yt.playVideo()}$('mu').setAttribute('aria-pressed',e.data==1||e.data==3)},onError:e=>{$('sg').dataset.err=e.data;$('sg').hidden=true}}})};
 const tg=document.createElement('script');tg.src='https://www.youtube.com/iframe_api';document.head.append(tg);
 $('mu').onclick=()=>play($('mu').getAttribute('aria-pressed')!='true');document.addEventListener('visibilitychange',()=>{if(document.hidden&&rd)yt.pauseVideo()});
 $('sl').onclick=()=>{if(B.classList.contains('op'))return;B.classList.add('op');play(true);setTimeout(()=>{B.classList.remove('k');scrollTo(0,0)},1900)};
-$('dn').onclick=()=>{const n=A('main>section').find(s=>s.getBoundingClientRect().top>90);n?n.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'})};
+$('dn').onclick=()=>{const n=A('main>section').find(s=>s.id!='sg'&&s.getBoundingClientRect().top>90);n?n.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'})};
 const cs=A('.sc canvas');let left=cs.length;const open=c=>{if(c.classList.contains('x'))return;c.classList.add('x');if(!--left){$('dy').hidden=false;$('sw').hidden=true}};
 cs.forEach(c=>{const w=c.width=c.height=240,x=c.getContext('2d',{willReadFrequently:true}),q=x.createLinearGradient(0,0,w,w);['#d9b56c','#f6e2b0','#c99a48','#f3dca4','#b98a3a'].forEach((k,i)=>q.addColorStop(i/4,k));x.fillStyle=q;x.fillRect(0,0,w,w);x.strokeStyle='#fff6';x.lineWidth=5;for(let i=-w;i<w;i+=26){x.beginPath();x.moveTo(i,w);x.lineTo(i+w,0);x.stroke()}x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=58;let p=null;
 const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*w,(e.clientY-r.top)/r.height*w]};
