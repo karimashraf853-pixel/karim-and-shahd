@@ -47,6 +47,7 @@ form input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:9
 <main>
 <header class="hr"><img src="couple.webp" width="1024" height="1536" alt="كريم وشهد وسط الورد، ومعاهم بوكيه ورد أحمر"><span id="sps"></span><div class="tx"><p data-en="The wedding of">حفل زفاف</p><h1 data-en="Kareem & Shahd">كريم و شهد</h1><p data-en="25 March 2027">٢٥ مارس ٢٠٢٧</p></div></header>
 <section><p class="g" lang="ar" dir="rtl" style="font-size:25px;line-height:2.3;color:var(--o)">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p><p style="font-size:19px" data-en="Ar-Rum 30:21">سورة الروم، الآية ٢١</p><p style="margin-top:12px;font-size:25px" data-en="With joy, we invite you to share the happiest day of our lives">بكل الحب والسرور ندعوكم لمشاركتنا أجمل يوم في حياتنا</p></section>
+<section id="sg" style="padding-top:0"><div id="song"></div></section>
 <section><div class="dv"><i></i></div><h2 data-en="The date">التاريخ</h2><p id="sh" data-en="Scratch to reveal the date">امسح بإيدك عشان يظهر التاريخ</p>
 <div class="sc"><section style="padding:0"><div><b data-en="25">٢٥</b><canvas></canvas></div></section><section style="padding:0"><div><b data-en="March">مارس</b><canvas></canvas></div></section><section style="padding:0"><div><b data-en="2027">٢٠٢٧</b><canvas></canvas></div></section></div>
 <button class="ln" id="sw" data-en="Show it all">أظهره كله</button><p id="dy" hidden style="font-weight:700;font-size:26px" data-en="Thursday, 6:00 PM">الخميس، الساعة ٦ مساءً</p></section>
@@ -75,11 +76,11 @@ const tick=()=>{const s=Math.floor((E-Date.now())/1000);if(s<=0){$('ct').textCon
 const gst=()=>{$('no').textContent=N(g);$('mi').disabled=g<2;$('pl').disabled=g>9;$('gs').hidden=F.attend.value!='y'};
 $('lg').onclick=e=>{const l=e.target.dataset.g;if(!l)return;en=l=='en';D.lang=l;D.dir=en?'ltr':'rtl';els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.ar);A('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==l));$('ms').textContent='';tick();gst()};
 tick();setInterval(tick,1000);$('mi').onclick=()=>{g--;gst()};$('pl').onclick=()=>{g++;gst()};F.addEventListener('change',gst);gst();
-let ac,tm,st=0;const ch=[[220,277.2,329.6,440],[185,277.2,370,440],[146.8,220,293.7,370],[164.8,246.9,329.6,415.3]];
-const note=(f,t,v)=>{const o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.02);a.gain.exponentialRampToValueAtTime(.0004,t+2.2);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+2.3)};
-const step=()=>{const c=ch[(st>>3)%4],k=[0,1,2,3,2,3,1,2][st%8],t=ac.currentTime+.05;note(c[k]*(k?2:1),t,.05);if(st%8==0)note(c[0]/2,t,.08);st++};
-const play=on=>{try{clearInterval(tm);if(on){ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();step();tm=setInterval(step,380)}$('mu').setAttribute('aria-pressed',on)}catch{}};
-$('mu').onclick=()=>play($('mu').getAttribute('aria-pressed')!='true');document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else ac?.resume()});
+const SONG='NpvOBEoQZjU',START=0;let yt=null,rd=false,want=false;
+const play=on=>{want=on;if(rd)on?yt.playVideo():yt.pauseVideo()};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('song',{videoId:SONG,width:'100%',height:'220',playerVars:{playsinline:1,rel:0,start:START,loop:1,playlist:SONG,origin:location.origin},events:{onReady:()=>{rd=true;if(want)yt.playVideo()},onStateChange:e=>$('mu').setAttribute('aria-pressed',e.data==1||e.data==3),onError:e=>{$('sg').dataset.err=e.data;$('sg').hidden=true}}})};
+const tg=document.createElement('script');tg.src='https://www.youtube.com/iframe_api';document.head.append(tg);
+$('mu').onclick=()=>play($('mu').getAttribute('aria-pressed')!='true');document.addEventListener('visibilitychange',()=>{if(document.hidden&&rd)yt.pauseVideo()});
 $('sl').onclick=()=>{if(B.classList.contains('op'))return;B.classList.add('op');play(true);setTimeout(()=>{B.classList.remove('k');scrollTo(0,0)},1900)};
 $('dn').onclick=()=>{const n=A('main>section').find(s=>s.getBoundingClientRect().top>90);n?n.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'})};
 const cs=A('.sc canvas');let left=cs.length;const open=c=>{if(c.classList.contains('x'))return;c.classList.add('x');if(!--left){$('dy').hidden=false;$('sw').hidden=true}};
