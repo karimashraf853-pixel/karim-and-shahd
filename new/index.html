@@ -65,7 +65,7 @@ form input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:9
 <div id="gs"><b data-en="Number of guests">عدد الأفراد</b><div class="st"><button type="button" id="mi" aria-label="-">−</button><output id="no">١</output><button type="button" id="pl" aria-label="+">+</button></div></div>
 <label><b data-en="A message for the couple">تهنئة للعروسين</b><textarea id="wish" maxlength="500"></textarea></label>
 <button class="b" data-en="Confirm on WhatsApp">أكد على واتساب</button><p id="ms" role="status"></p><a class="b u" id="wa" hidden target="_blank" rel="noopener" href="https://wa.me/201064404310" data-en="WhatsApp did not open? Tap here">واتساب ما فتحش؟ دوس هنا</a></form></section>
-<section class="th"><img src="corner.webp" alt=""><img src="corner.webp" alt=""><h2 data-en="Thank you">شكرًا لمشاركتكم فرحتنا</h2><p class="g" style="font-size:22px;line-height:2;text-wrap:balance" data-en="Your presence and your prayers are the loveliest gift, and sharing this day with you makes our joy complete.">وجودكم معانا ودعواتكم الحلوة أغلى هدية، وفرحتنا ما تكملش غير بيكم.</p><p class="g" style="font-size:25px;margin-top:14px;color:var(--o)" data-en="With love,">في انتظاركم بكل حب</p><p class="g" style="font-size:34px;color:var(--o)" data-en="Kareem & Shahd">كريم و شهد</p></section><section id="sg" style="padding:34px 14px 0"><div id="song"></div></section><div style="height:90px"></div>
+<section class="th"><img src="corner.webp" alt=""><img src="corner.webp" alt=""><h2 data-en="Thank you">شكرًا لمشاركتكم فرحتنا</h2><p class="g" style="font-size:22px;line-height:2;text-wrap:balance" data-en="Your presence and your prayers are the loveliest gift, and sharing this day with you makes our joy complete.">وجودكم معانا ودعواتكم الحلوة أغلى هدية، وفرحتنا ما تكملش غير بيكم.</p><p class="g" style="font-size:25px;margin-top:14px;color:var(--o)" data-en="With love,">في انتظاركم بكل حب</p><p class="g" style="font-size:34px;color:var(--o)" data-en="Kareem & Shahd">كريم و شهد</p></section><section id="sg" style="padding:26px 14px 0"><iframe id="song" title="أغنية الدعوة" allow="autoplay" height="20" style="height:20px;border:0;border-radius:4px;margin:0" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fzfaty%2F0554874029-155305662a&amp;color=%23b98a3a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false"></iframe></section><div style="height:90px"></div>
 </main>
 <script>
 {
@@ -75,11 +75,14 @@ const tick=()=>{const s=Math.floor((E-Date.now())/1000);if(s<=0){$('ct').textCon
 const gst=()=>{$('no').textContent=N(g);$('mi').disabled=g<2;$('pl').disabled=g>9;$('gs').hidden=F.attend.value!='y'};
 $('lg').onclick=e=>{const l=e.target.dataset.g;if(!l)return;en=l=='en';D.lang=l;D.dir=en?'ltr':'rtl';els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.ar);A('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==l));$('ms').textContent='';tick();gst()};
 tick();setInterval(tick,1000);$('mi').onclick=()=>{g--;gst()};$('pl').onclick=()=>{g++;gst()};F.addEventListener('change',gst);gst();
-const SONG='NpvOBEoQZjU',START=65;let yt=null,rd=false,want=false;
-const play=on=>{want=on;if(rd)on?yt.playVideo():yt.pauseVideo()};
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('song',{videoId:SONG,width:'100%',height:'220',playerVars:{playsinline:1,rel:0,start:START,origin:location.origin},events:{onReady:()=>{rd=true;if(want)yt.playVideo()},onStateChange:e=>{if(e.data==0){yt.seekTo(START,true);yt.playVideo()}$('mu').setAttribute('aria-pressed',e.data==1||e.data==3)},onError:e=>{$('sg').dataset.err=e.data;$('sg').hidden=true}}})};
-const tg=document.createElement('script');tg.src='https://www.youtube.com/iframe_api';document.head.append(tg);
-$('mu').onclick=()=>play($('mu').getAttribute('aria-pressed')!='true');document.addEventListener('visibilitychange',()=>{if(document.hidden&&rd)yt.pauseVideo()});
+const START=65000;let au=null,rd=false,want=false,first=true;
+const play=on=>{want=on;if(rd)on?au.play():au.pause()};
+const tg=document.createElement('script');tg.src='https://w.soundcloud.com/player/api.js';tg.onload=()=>{const E=SC.Widget.Events;au=SC.Widget('song');
+au.bind(E.READY,()=>{rd=true;if(want)au.play()});
+au.bind(E.PLAY,()=>{$('mu').setAttribute('aria-pressed',true);if(first){au.setVolume(0);au.seekTo(START)}});
+au.bind(E.PLAY_PROGRESS,e=>{if(!first)return;if(e.currentPosition<START-1500)au.seekTo(START);else{first=false;au.setVolume(100)}});
+au.bind(E.PAUSE,()=>$('mu').setAttribute('aria-pressed',false));au.bind(E.FINISH,()=>{first=true;au.play()})};document.head.append(tg);
+$('mu').onclick=()=>play($('mu').getAttribute('aria-pressed')!='true');document.addEventListener('visibilitychange',()=>{if(document.hidden&&rd)au.pause()});
 $('sl').onclick=()=>{if(B.classList.contains('op'))return;B.classList.add('op');play(true);setTimeout(()=>{B.classList.remove('k');scrollTo(0,0)},1900)};
 $('dn').onclick=()=>{const n=A('main>section').find(s=>s.id!='sg'&&s.getBoundingClientRect().top>90);n?n.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'})};
 const cs=A('.sc canvas');let left=cs.length;const open=c=>{if(c.classList.contains('x'))return;c.classList.add('x');if(!--left){$('dy').hidden=false;$('sw').hidden=true}};
